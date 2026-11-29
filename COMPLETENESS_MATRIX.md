@@ -2,7 +2,7 @@
 
 AI Engineering Curriculum · Level 35 · [learning](https://github.com/ai-engineering-curriculum/voice-agent-engineer-learning) · [solutions](https://github.com/ai-engineering-curriculum/voice-agent-engineer-solutions)
 
-_Generated 2026-11-22 by `aicg org completeness`._
+_Generated 2026-11-29 by `aicg org completeness`._
 
 **Overall: 70%**
 
@@ -22,7 +22,7 @@ _Generated 2026-11-22 by `aicg org completeness`._
 | `mod-105-realtime-speech-to-speech` | ✅ Complete | 24,590 | 7 | 6 | — | 6/6 |
 | `mod-106-vad-turn-taking-barge-in` | ✅ Complete | 25,737 | 6 | 5 | — | 0/5 |
 | `mod-107-telephony-webrtc-transport` | ✅ Complete | 22,875 | 7 | 7 | — | 0/7 |
-| `mod-108-safety-compliance-voice` | ✅ Complete | 22,796 | 8 | 5 | — | 0/5 |
+| `mod-108-safety-compliance-voice` | ✅ Complete | 23,207 | 8 | 5 | — | 0/5 |
 | `mod-109-latency-budget-architecture` | ✅ Complete | 16,740 | 6 | 5 | — | 0/5 |
 | `mod-110-multimodal-input-design` | ✅ Complete | 20,385 | 7 | 6 | — | 0/6 |
 | `mod-111-voice-agent-orchestration` | ✅ Complete | 24,899 | 8 | 7 | — | 0/7 |
