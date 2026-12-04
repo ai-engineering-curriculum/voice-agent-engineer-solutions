@@ -11,7 +11,7 @@ This exercise is an architecture-reading drill. You read two system descriptions
 - A head-to-head table on the properties that matter in production (latency, barge-in, backchannels, controllability, deployability).
 - A rubric and a common-mistakes list.
 
-All claims about Moshi are drawn from the Kyutai paper (`https://kyutai.org/moshi.pdf`) and the Moshi repository (`https://github.com/kyutai-labs/moshi`). Claims about Advanced Voice Mode come from OpenAI's public documentation and the Realtime API docs; where OpenAI has not disclosed internal architecture, the solution says so explicitly rather than guessing.
+All claims about Moshi are drawn from the Kyutai paper (`http://web.archive.org/web/20261116055852/https://kyutai.org/Moshi.pdf`) and the Moshi repository (`https://github.com/kyutai-labs/moshi`). Claims about Advanced Voice Mode come from OpenAI's public documentation and the Realtime API docs; where OpenAI has not disclosed internal architecture, the solution says so explicitly rather than guessing.
 
 <!-- verify-at-runtime: all paper-sourced numbers (parameter count, frame rate, latency, token-stream count for Moshi) should be re-checked against kyutai.org/moshi.pdf and the Moshi GitHub README. OpenAI internal-architecture claims should carry source-unverified markers unless OpenAI has disclosed them. -->
 
@@ -184,11 +184,11 @@ Scoring < 70 % is a fail-and-redo. The most common sub-70 failure is conflating 
 
 Primary — architecture papers and documentation:
 
-- Kyutai Moshi (paper, "Moshi: a speech-text foundation model for real-time dialogue") — `https://kyutai.org/moshi.pdf`
+- Kyutai Moshi (paper, "Moshi: a speech-text foundation model for real-time dialogue") — `http://web.archive.org/web/20261116055852/https://kyutai.org/Moshi.pdf`
 - Kyutai Moshi repository — `https://github.com/kyutai-labs/moshi`
 - Kyutai site — `https://kyutai.org/`
 - OpenAI "Hello GPT-4o" announcement (Advanced Voice context) — `https://openai.com/index/hello-gpt-4o/`
-- OpenAI Realtime API — `https://platform.openai.com/docs/guides/realtime`
+- OpenAI Realtime API — `https://developers.openai.com/api/docs/guides/realtime`
 
 Supporting — the audio-codec and multi-stream Transformer lineage:
 
@@ -206,7 +206,7 @@ Related exercises inside this module:
 Standards referenced indirectly (used by the compliance / safety framing of AVM):
 
 - NIST AI Risk Management Framework — `https://www.nist.gov/itl/ai-risk-management-framework` — for the "disclosed vs undisclosed internals" research-integrity stance in §2.3.
-- OWASP Machine Learning Security Top 10 — `https://owasp.org/www-project-machine-learning-security-top-10/` — relevant to adversarial-audio and voice-cloning risks called out in the AVM safety context.
+- OWASP Machine Learning Security Top 10 — `https://owasp.org/projects/machine-learning-security-top-ten` — relevant to adversarial-audio and voice-cloning risks called out in the AVM safety context.
 - MITRE ATLAS — `https://atlas.mitre.org/` — threat-model reference; voice-cloning adversarial scenarios belong here.
 
 Source policy note. All Moshi-architecture claims (12.5 Hz frame rate, 8 codebooks, two token streams, inner monologue, 7B Helium backbone, ~200 ms reaction floor) are drawn from the Kyutai Moshi paper and repository and should be re-verified on each read because the paper has been revised. Internal-architecture claims about Advanced Voice Mode are only included when OpenAI has publicly disclosed them; anything beyond that carries `<!-- source-unverified: ... -->`.
