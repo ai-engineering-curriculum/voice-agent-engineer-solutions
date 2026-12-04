@@ -18,7 +18,7 @@ This solution gives, for each model, a crisp architecture read, a "what it is go
 
 **One-sentence pitch:** Open-weights **full-duplex** speech-native model — it can speak and listen simultaneously, with an inner-monologue text stream for controllability.
 
-**Architecture summary.** (Draws from `https://kyutai.org/moshi.pdf`.)
+**Architecture summary.** (Draws from `http://web.archive.org/web/20261116055852/https://kyutai.org/Moshi.pdf`.)
 
 - **Audio tokenizer: Mimi.** Neural audio codec. **24 kHz mono audio → discrete tokens at 12.5 Hz with 8 codebooks per frame** (residual vector quantisation; a semantic codebook plus acoustic codebooks). One Mimi frame ≈ 80 ms. <!-- verify-at-runtime -->
 - **Backbone: Helium 7B.** Autoregressive Transformer. Decodes multiple streams per forward via the "RQ-Transformer" multi-stream pattern.
@@ -233,7 +233,7 @@ Scoring < 70 % is a fail-and-redo. The most common sub-70 failure: treating the 
 Primary — model papers, repositories, and model cards:
 
 Moshi (Kyutai)
-- Paper — `https://kyutai.org/moshi.pdf`
+- Paper — `http://web.archive.org/web/20261116055852/https://kyutai.org/Moshi.pdf`
 - Site — `https://kyutai.org/`
 - Repository — `https://github.com/kyutai-labs/moshi`
 - Model cards on HuggingFace — `https://huggingface.co/kyutai`
@@ -268,7 +268,7 @@ Related exercises inside this module:
 Standards referenced indirectly:
 
 - NIST AI Risk Management Framework — `https://www.nist.gov/itl/ai-risk-management-framework` — for the "disclose license and training-data lineage" research-integrity stance in §2.
-- OWASP Machine Learning Security Top 10 — `https://owasp.org/www-project-machine-learning-security-top-10/` — relevant to open-weights supply-chain risks (weight tampering, pre-trained-model backdoors).
+- OWASP Machine Learning Security Top 10 — `https://owasp.org/projects/machine-learning-security-top-ten` — relevant to open-weights supply-chain risks (weight tampering, pre-trained-model backdoors).
 - MITRE ATLAS — `https://atlas.mitre.org/` — threat-model reference for adversarial-audio attacks against the audio encoder stages of each of these models.
 
 Source policy note. All architecture claims (frame rate, codebook count, parameter counts, language counts, license terms) are drawn from the respective papers, repositories, or HuggingFace model cards listed above. Every quantitative claim carries `<!-- verify-at-runtime: ... -->` because the open-weights ecosystem updates frequently — new model variants and relicenses land faster than this document can; re-verify against the current model card before quoting externally.
