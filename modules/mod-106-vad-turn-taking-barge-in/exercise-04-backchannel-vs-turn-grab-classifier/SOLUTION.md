@@ -229,7 +229,7 @@ Primary — datasets, dialog corpora, and existing production patterns:
 
 - Pipecat framework (composable interrupt + backchannel policy surfaces) — `https://github.com/pipecat-ai/pipecat`
 - LiveKit Agents (publishes turn-taking primitives relevant to this classifier) — `https://github.com/livekit/agents`
-- Switchboard dialog act annotation scheme (classical reference for backchannel labelling) — e.g., `https://web.stanford.edu/~jurafsky/ws97/` or the Switchboard dialog act guide. <!-- needs-research: confirm current canonical URL for the SwDA dialog act manual. -->
+- Switchboard dialog act annotation scheme (classical reference for backchannel labelling) — Jurafsky, Shriberg & Biasca, *Switchboard SWBD-DAMSL Shallow-Discourse-Function Annotation Coders Manual, Draft 13* (1997), `https://web.stanford.edu/~jurafsky/ws97/manual.august1.html`.
 
 Supporting — small-classifier / prosody references:
 

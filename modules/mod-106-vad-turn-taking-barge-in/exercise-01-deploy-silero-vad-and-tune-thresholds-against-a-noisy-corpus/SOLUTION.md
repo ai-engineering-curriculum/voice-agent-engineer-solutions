@@ -26,7 +26,7 @@ Thresholds and numbers quoted in this document are **illustrative starting value
 Silero VAD is a small ONNX neural VAD trained on multilingual speech + non-speech. Key properties to design against (per the Silero VAD README, `https://github.com/snakers4/silero-vad`):
 
 - **Input**: mono PCM audio at 8 kHz or 16 kHz, `float32` in `[-1, 1]` or `int16`. Running at 16 kHz is the normal choice for voice-agent telephony and WebRTC pipelines.
-- **Frame size**: expects fixed-length windows. At 16 kHz the model takes **512-sample windows** (32 ms per inference). <!-- needs-research: confirm current Silero release window size; older versions used 1536-sample / 96 ms windows. Re-check against the repo README on each upgrade. -->
+- **Frame size**: expects fixed-length windows. Since Silero VAD v5, the model takes **512-sample windows at 16 kHz** (32 ms per inference) and 256-sample windows at 8 kHz; other chunk sizes are no longer accepted. See the [Silero VAD version-history wiki](https://github.com/snakers4/silero-vad/wiki/Version-history-and-Available-Models) and re-check on each upgrade.
 - **Output**: a per-window scalar probability `p(speech)` in `[0, 1]`.
 - **Not a diarizer, not an EoU classifier.** Silero tells you "is there speech-energy in this 32 ms window?" — it does not tell you "did the user finish a thought?" (that is exercise-02) or "whose voice is this?" (speaker diarisation).
 
@@ -60,7 +60,7 @@ class SileroVad:
 Notes you will debug if you skip them:
 
 - **State is stateful.** The LSTM state carries across windows. Reset it at the start of every new audio stream (call boundary, session reset). A VAD that silently reuses a prior call's hidden state will misfire on the first few windows.
-- **Window size is fixed.** If your capture produces 10 ms Opus frames (`20 × 10 ms = 200 ms` buffered), you must assemble 32 ms windows before each inference. Do not pass short windows; results are undefined. <!-- needs-research: confirm current Silero behaviour on non-canonical window sizes. -->
+- **Window size is fixed.** If your capture produces 10 ms Opus frames (`20 × 10 ms = 200 ms` buffered), you must assemble 32 ms windows before each inference. Since v5 the model silently truncates or pads the input to the canonical length, so non-canonical windows don't error — they just produce segmentation that drifts with your actual chunk size. Assemble the window yourself.
 - **Resample first.** If your capture is 48 kHz WebRTC audio, resample to 16 kHz before feeding Silero. A production-grade resampler (`torchaudio.functional.resample`, `scipy.signal.resample_poly`, or libsamplerate) is required; naive decimation introduces aliasing that Silero interprets as speech.
 
 ### 2.2 The four tuning knobs — and what each failure mode costs you
@@ -184,7 +184,7 @@ The three measured numbers at the bottom are the contract. If a future config dr
 
 The sweep is not a one-off:
 
-- **Re-sweep on Silero model upgrades.** Silero VAD has had materially different versions (v3 → v4 → later). Confidence distributions are not stable across versions. <!-- needs-research: confirm latest Silero release and any changelog notes on threshold recalibration. -->
+- **Re-sweep on Silero model upgrades.** Silero VAD has had materially different versions over its release history (see the [version-history wiki](https://github.com/snakers4/silero-vad/wiki/Version-history-and-Available-Models)); treat each upgrade as potentially shifting the confidence distribution and re-run the sweep rather than assuming previously-tuned thresholds carry over.
 - **Re-sweep when acoustic profile changes.** Moving from headset WebRTC to G.711 telephony shifts the whole false-trigger curve.
 - **Re-sweep when adding languages.** Silero is multilingual but performance per language is uneven; add 20–50 utterances per new language to the corpus and re-check.
 

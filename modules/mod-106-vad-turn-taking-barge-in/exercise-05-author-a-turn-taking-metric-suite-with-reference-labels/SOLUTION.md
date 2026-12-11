@@ -244,7 +244,7 @@ Scoring < 70 % is a fail-and-redo. The most common sub-70 failure: a metric suit
 
 Primary — label schemas and dialog-event corpora for prior-art shape:
 
-- Switchboard dialog act annotation (classical reference; turn-taking labels have analogues) — <!-- needs-research: current canonical URL for the SwDA tag set manual -->
+- Switchboard dialog act annotation (classical reference; turn-taking labels have analogues) — Jurafsky, Shriberg & Biasca, *Switchboard SWBD-DAMSL Shallow-Discourse-Function Annotation Coders Manual, Draft 13* (1997), `https://web.stanford.edu/~jurafsky/ws97/manual.august1.html`.
 - LiveKit Agents instrumentation hooks (production trace shape analogue) — `https://github.com/livekit/agents`
 - Pipecat observability hooks — `https://github.com/pipecat-ai/pipecat`
 - OpenAI Realtime API event log shape — `https://platform.openai.com/docs/guides/realtime`

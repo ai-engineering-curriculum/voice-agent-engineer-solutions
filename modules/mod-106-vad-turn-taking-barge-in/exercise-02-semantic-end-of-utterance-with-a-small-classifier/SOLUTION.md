@@ -17,7 +17,7 @@ Deliverables of the solution:
 - A **decision policy** that blends VAD silence + semantic EoU into an endpointing decision.
 - An evaluation harness with the metrics that actually move product behaviour (false-cut, false-hold, endpointing latency).
 
-Named reference: LiveKit publishes an open-source turn-detector model (`https://github.com/livekit/agents` → the `turn_detector` plugin) that is shaped exactly like this — a small transformer predicting `p(end-of-turn)` from the running transcript; study it as an existing deployment of the pattern. <!-- needs-research: confirm current repo path and model name for the LiveKit turn_detector plugin on each read. -->
+Named reference: LiveKit publishes an open-source turn detector ([`livekit/turn-detector` on Hugging Face](https://huggingface.co/livekit/turn-detector), now bundled into the main [`livekit-agents`](https://github.com/livekit/agents) SDK rather than shipped as a separate plugin) that is shaped like this pattern — a small language model predicting end-of-turn probability over the running transcript (and, in the v1 multimodal variant, also over the audio). Study it as an existing deployment of the pattern.
 
 Thresholds and numbers quoted in this document are **illustrative starting values**.
 
@@ -53,7 +53,7 @@ The EoU classifier is tiny by design. A production target:
 Three realistic architectures, in order of increasing capability:
 
 1. **Logistic regression on hand-features.** Features: `ends_with_hesitation_token` ("uh", "um", "er"), `ends_with_discourse_marker` ("and", "so", "but", "because"), `ends_with_numeral_without_unit` ("four thirty [and...]"), `last_token_is_sentence_terminator` (period/question in ASR formatted output), `trailing_token_count`, `partial_token_count`. Cheap, interpretable, 30 lines of code. Baseline that beats "silence only" for many routes.
-2. **Distilled small transformer.** A 30–50 M-parameter DistilBERT-class encoder fine-tuned on an EoU classification head. This is the LiveKit-style approach. Runs comfortably on CPU per partial. <!-- needs-research: confirm LiveKit turn_detector architecture; believed to be a small multilingual encoder fine-tuned on dialog data. -->
+2. **Distilled small transformer.** A sub-billion-parameter transformer fine-tuned for end-of-turn prediction over the running transcript; runs comfortably on CPU per partial. LiveKit's open turn detector is a concrete example, fine-tuned from the Qwen2.5-0.5B-Instruct causal LM to predict the probability of an end-of-turn token (per [livekit/turn-detector on Hugging Face](https://huggingface.co/livekit/turn-detector)).
 3. **Prompted LLM as EoU oracle.** A frontier LLM with a tight system prompt ("Is this a complete utterance? yes/no plus probability"). Too slow (hundreds of ms) for the inner loop, but useful as an *offline* labelling oracle to bootstrap the training set in §2.3.
 
 For the worked solution, start with (1) as baseline, measure, then decide whether (2) justifies the training/ops overhead.
@@ -160,7 +160,7 @@ Each row: `false_cut_rate`, `false_hold_rate`, `median_latency_ms`, `p95_latency
 
 Known weak spots for semantic-only EoU classifiers:
 
-- **Code-switching mid-utterance.** A multilingual speaker switches language; a monolingual classifier fails. Mitigation: multilingual training data; LiveKit's turn-detector is multilingual by design. <!-- needs-research -->
+- **Code-switching mid-utterance.** A multilingual speaker switches language; a monolingual classifier fails. Mitigation: multilingual training data; LiveKit's turn detector, for example, ships a multilingual variant covering 14 languages ([docs.livekit.io/agents/logic/turns/turn-detector](https://docs.livekit.io/agents/logic/turns/turn-detector/)).
 - **Domain drift.** A classifier trained on general dialog won't catch "schedule a cardiology follow-up for ..." as incomplete-with-trailing-slot. Mitigation: a small amount of in-domain fine-tuning data (a few hundred labelled turns usually suffices).
 - **Latency spikes from the ASR.** If the ASR partial updates slow down under load, the classifier runs on stale text; endpoint latency balloons. Mitigation: alert on partial-interval percentiles; fall back to VAD-only when the ASR is degraded.
 - **Backchannels disguised as turns.** "mm-hm" from the user during assistant TTS looks like a complete short utterance; the classifier may over-fire and cause spurious barge-ins. See exercise-04 — backchannel classification is a separate concern, not an EoU concern.

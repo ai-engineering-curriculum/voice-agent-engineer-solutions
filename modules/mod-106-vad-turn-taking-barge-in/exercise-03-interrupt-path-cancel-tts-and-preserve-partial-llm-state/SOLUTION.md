@@ -82,7 +82,7 @@ class TTSChunk:
     audio_bytes_or_url: ...       # the actual payload (opaque here)
 ```
 
-OpenAI Realtime provides a protocol-level analogue of this: `conversation.item.truncate` takes an `audio_end_ms` and the server trims the assistant message on the server side. See `https://platform.openai.com/docs/guides/realtime` for the current event shape. <!-- needs-research: verify current event name and whether it still takes `audio_end_ms` vs `audio_truncate_at_ms` on the latest API revision. -->
+OpenAI Realtime provides a protocol-level analogue of this: the `conversation.item.truncate` client event takes `item_id`, `content_index`, and `audio_end_ms` (inclusive duration in ms), and the server trims the assistant message on the server side. See the [OpenAI Realtime client-events reference](https://developers.openai.com/api/reference/resources/realtime/client-events) for the current event shape.
 
 Edge cases to handle explicitly:
 
