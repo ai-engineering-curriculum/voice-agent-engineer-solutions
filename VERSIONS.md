@@ -1,5 +1,12 @@
 # Versions
 
+## 2026-12
+
+| Date | Work ID | Scope | Title |
+|---|---|---|---|
+| 2026-12-11 | `fill-mod-107-telephony-webrtc-transport-solutions` | `mod-107-telephony-webrtc-transport` | Fill mod-107-telephony-webrtc-transport module exercise solutions |
+
+
 ## 2026-11
 
 | Date | Work ID | Scope | Title |
