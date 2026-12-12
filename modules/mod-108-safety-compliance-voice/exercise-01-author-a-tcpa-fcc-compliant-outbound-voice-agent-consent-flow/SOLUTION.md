@@ -329,7 +329,7 @@ Fail = any 0-weight element missing OR total < 70 %.
 - **Time-of-day computed in the caller's time zone, not the called party's.** The rule is the called party's local time. Default to a phone-number-to-time-zone lookup that respects number portability.
 - **National DNC check at campaign launch, not at dial time.** Numbers can be added to the DNC between upload and dial. Check at dial time.
 - **"Business-to-business is unregulated."** The FCC's TCPA rules are narrower for B2B, but B2C numbers (including personal mobiles used for business) still trigger TCPA.
-- **Ignoring the FCC's one-to-one consent rule history.** Note: the "one-to-one" consent requirement in the FCC's 2023 lead-generator rule was *vacated* by the Eleventh Circuit in January 2025 (*Insurance Marketing Coalition v. FCC*). Plan for either the vacated rule or its successor; conservative programs still obtain seller-specific consent as if the rule were in force. <!-- needs-research: confirm current status of FCC lead-generator consent rules at ship time -->
+- **Ignoring the FCC's one-to-one consent rule history.** Note: the "one-to-one" consent requirement in the FCC's 2023 lead-generator rule was *vacated* by the Eleventh Circuit in January 2025 (*Insurance Marketing Coalition v. FCC*, No. 24-10277), and the FCC subsequently adopted a final rule in September 2025 formally eliminating the one-to-one requirement. Conservative programs still obtain seller-specific consent as a litigation hedge regardless.
 - **Not pausing a campaign on an open consumer complaint.** FCC and state AGs can subpoena consent records. If a complaint names a number, pause dialing on that number pending review.
 
 ## 6. References
@@ -350,7 +350,7 @@ Primary — FCC orders and rulings:
 Primary — Case law anchors:
 
 - *Facebook, Inc. v. Duguid*, 592 U.S. 395 (2021) — ATDS definition — https://www.supremecourt.gov/opinions/20pdf/19-511_p86b.pdf
-- *Insurance Marketing Coalition v. FCC*, 11th Cir. 2025 — vacatur of FCC one-to-one consent rule <!-- needs-research: pull slip opinion URL from the Eleventh Circuit docket -->
+- *Insurance Marketing Coalition v. FCC*, No. 24-10277 (11th Cir. Jan. 24, 2025) — vacatur of FCC one-to-one consent rule — https://media.ca11.uscourts.gov/opinions/pub/files/202410277.pdf
 
 Standards and governance (used by review when the voice agent touches regulated audio):
 

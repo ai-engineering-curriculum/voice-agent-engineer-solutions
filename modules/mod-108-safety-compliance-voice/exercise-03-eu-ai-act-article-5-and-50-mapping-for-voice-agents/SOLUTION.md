@@ -237,8 +237,8 @@ Primary — EU statute and implementing guidance:
 
 - European Commission — Artificial Intelligence Act overview — https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
 - European Commission AI Office — https://digital-strategy.ec.europa.eu/en/policies/ai-office
-- European Commission guidelines on prohibited AI practices (Article 5) — https://digital-strategy.ec.europa.eu/en/library/commission-guidelines-prohibited-artificial-intelligence-ai-practices-established-regulation-eu <!-- needs-research: confirm final URL / adoption date -->
-- European Commission guidelines on AI system definition (Article 3) — https://digital-strategy.ec.europa.eu/en/library/commission-guidelines-definition-artificial-intelligence-system-established-regulation-eu <!-- needs-research: confirm final URL -->
+- European Commission guidelines on prohibited AI practices (Article 5), C(2025) 5052 final, adopted 29 July 2025 — https://ai-act-service-desk.ec.europa.eu/sites/default/files/2026-01/guide-prohibited_en.pdf
+- European Commission guidelines on AI system definition (Article 3), C(2025) 5053 final, adopted 29 July 2025 — https://ai-act-service-desk.ec.europa.eu/sites/default/files/2026-01/guide-definition_en.pdf
 
 Primary — related EU instruments:
 

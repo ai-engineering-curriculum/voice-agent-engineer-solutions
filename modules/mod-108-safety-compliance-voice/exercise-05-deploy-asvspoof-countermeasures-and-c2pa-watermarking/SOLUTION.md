@@ -277,7 +277,7 @@ Design requirements:
 Reference watermark families:
 
 - **Spread-spectrum / echo-hiding (classical).** Robust to lossy coding; well understood; patent landscape is cleaner than some alternatives.
-- **Neural audio watermarks (research-grade).** Meta's AudioSeal (2024) and WavMark (2023) are open-source neural watermarks that achieve higher robustness at similar payloads; both report 8–32 bit payload recovery after Opus/µ-law transcoding on their reference evaluations. <!-- needs-research: confirm current WER/robustness tables from the published papers before adopting -->
+- **Neural audio watermarks (research-grade).** Meta's AudioSeal (2024) and WavMark (2023) are open-source neural watermarks that report higher robustness than classical spread-spectrum or echo-hiding techniques at comparable payloads (on the order of tens of bits per second). Validate each paper's published robustness tables against your own codec stack before adopting.
 
 A production pipeline embeds a watermark whose payload is the `utterance_hash_sha256` prefix from the C2PA manifest — this keeps the two provenance layers tied together. A verifier can:
 
@@ -393,13 +393,13 @@ Primary — ASVspoof series:
 - ASVspoof 2019 database and challenge — https://www.asvspoof.org/index2019.html
 - ASVspoof 2021 database and challenge — https://www.asvspoof.org/index2021.html
 - ASVspoof 5 (2024) — https://www.asvspoof.org/
-- Kinnunen et al., "t-DCF: a Detection Cost Function for the Tandem Assessment of Spoofing Countermeasures and Automatic Speaker Verification" (Odyssey 2018 / Interspeech 2018) <!-- needs-research: confirm arXiv URL (arXiv:1804.09618 or similar) at ship time -->
-- Delgado et al., ASVspoof 2019 overview / evaluation plan <!-- needs-research: confirm arXiv URL -->
+- Kinnunen et al., "t-DCF: a Detection Cost Function for the Tandem Assessment of Spoofing Countermeasures and Automatic Speaker Verification" (Odyssey 2018) — https://arxiv.org/abs/1804.09618
+- Todisco et al., "ASVspoof 2019: Future Horizons in Spoofed and Fake Audio Detection" (Interspeech 2019) — https://arxiv.org/abs/1904.05441
 
 Primary — CM architectures:
 
-- Tak et al., "AASIST: Audio Anti-Spoofing Using Integrated Spectro-Temporal Graph Attention Networks" (ICASSP 2022) <!-- needs-research: confirm arXiv URL (arXiv:2110.01200 or similar) -->
-- Jung et al., "RawNet2" <!-- needs-research: confirm arXiv URL -->
+- Jung et al., "AASIST: Audio Anti-Spoofing Using Integrated Spectro-Temporal Graph Attention Networks" (ICASSP 2022) — https://arxiv.org/abs/2110.01200
+- Tak et al., "End-to-end anti-spoofing with RawNet2" (ICASSP 2021) — https://arxiv.org/abs/2011.01108
 
 Primary — C2PA and provenance:
 
@@ -410,8 +410,8 @@ Primary — C2PA and provenance:
 
 Primary — audio watermarking:
 
-- Meta AudioSeal (2024) — https://github.com/facebookresearch/audioseal <!-- needs-research: confirm paper arXiv URL and licensing -->
-- WavMark (2023) — https://github.com/wavmark/wavmark <!-- needs-research: confirm paper arXiv URL -->
+- Meta AudioSeal — San Roman et al., "Proactive Detection of Voice Cloning with Localized Watermarking" (ICML 2024), MIT License — https://github.com/facebookresearch/audioseal — paper: https://arxiv.org/abs/2401.17264
+- WavMark — Chen et al., "WavMark: Watermarking for Audio Generation" (2023), MIT License — https://github.com/wavmark/wavmark — paper: https://arxiv.org/abs/2308.12770
 - ITU-R BS.1116 — Methods for the subjective assessment of small impairments in audio systems — https://www.itu.int/rec/R-REC-BS.1116/en
 
 Primary — compliance alignment:

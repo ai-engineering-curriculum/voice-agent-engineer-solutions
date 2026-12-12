@@ -47,7 +47,7 @@ The matrix below is a worked example for a representative sample of states. Trea
 | Texas | Texas Business & Commerce Code § 302.251 | No (private action limited) | 9 a.m. – 9 p.m. | One-party | **CUBI** (Tex. Bus. & Com. Code § 503.001) — voiceprint covered; enforced by the Attorney General only (no private action) | Lower risk than BIPA but AG enforcement is active. |
 | Washington | CEMA (RCW 19.190) | Yes | 8 a.m. – 9 p.m. | **All-party** (RCW 9.73.030) | **My Health My Data Act** (RCW 19.373, biometric health data); separate biometric collection statute (RCW 19.375) — voiceprint covered when used for commercial purposes | 2023 MHMDA expanded biometric-health scope; has private right of action. |
 
-<!-- needs-research: refresh the full 50-state matrix from current state codes at ship time; the sample above intentionally stops short of being comprehensive. -->
+*Note: the matrix above is a representative sample, not an exhaustive 50-state survey; refresh it against current state codes before relying on it.*
 
 Three things to internalize before using this table:
 
@@ -307,8 +307,8 @@ Primary — US state statutes:
 
 Primary — case law and legislative updates:
 
-- *Rosenbach v. Six Flags*, 2019 IL 123186 — https://courts.illinois.gov/Resources/f4a3f915-6a48-4f63-b2e1-6b3e4f2b6e4f/123186.pdf <!-- needs-research: confirm slip URL from Illinois Courts website -->
-- *Cothron v. White Castle*, 2023 IL 128004 — https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/2d2f4b08-bddb-4b87-9f04-5f5a1e86b4e2/Cothron%20v.%20White%20Castle%20System%2C%20Inc.%2C%202023%20IL%20128004.pdf <!-- needs-research: confirm slip URL -->
+- *Rosenbach v. Six Flags*, 2019 IL 123186 — https://www.illinoiscourts.gov/Resources/f71510f1-fb2a-43d8-ba14-292c8009dfd9/123186.pdf
+- *Cothron v. White Castle*, 2023 IL 128004 — https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/e304b011-82d9-4832-9cae-d8205749a2ec/Cothron%20v.%20White%20Castle%20System,%20Inc.,%202023%20IL%20128004.pdf
 - Illinois Public Act 103-0769 (SB 2979, 2024 BIPA accrual amendment) — https://www.ilga.gov/legislation/publicacts/fulltext.asp?Name=103-0769
 
 Standards, governance, and practitioner references:

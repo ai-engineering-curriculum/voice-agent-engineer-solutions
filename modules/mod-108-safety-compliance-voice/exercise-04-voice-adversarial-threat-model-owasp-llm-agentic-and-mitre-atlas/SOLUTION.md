@@ -225,7 +225,7 @@ Fail = any 0-weight element missing OR total < 70 %.
 Primary — OWASP:
 
 - OWASP Top 10 for LLM Applications (2025) — https://genai.owasp.org/llmrisk/
-- OWASP Top 10 for LLM Applications 2025 — direct document — https://genai.owasp.org/llm-top-10/ <!-- needs-research: confirm the 2025 release URL at ship time -->
+- OWASP Top 10 for LLM Applications 2025 — PDF (v4.2.0a, released November 2024) — https://owasp.github.io/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-v2025.pdf
 - OWASP Agentic AI — Threats and Mitigations — https://genai.owasp.org/initiatives/agentic-ai/
 - OWASP Machine Learning Security Top 10 — https://owasp.org/www-project-machine-learning-security-top-10/
 
