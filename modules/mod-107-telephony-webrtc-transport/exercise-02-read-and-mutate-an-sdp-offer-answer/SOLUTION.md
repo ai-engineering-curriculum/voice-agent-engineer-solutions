@@ -336,7 +336,7 @@ Only do this if the far end agreed via BUNDLE negotiation that the extension is 
 5. **Preservation assertion.** For every mutation operation, assert these lines are byte-equal before and after: `a=ice-ufrag`, `a=ice-pwd`, `a=fingerprint`, `a=setup:`, `a=mid:`, `a=group:BUNDLE`, `a=rtcp-mux`, `a=msid-semantic`, each `a=ssrc:`.
 6. **PT renumber tolerance.** Rewrite the Opus PT from `111` to `96` and confirm `force_opus_only` + `set_opus_fmtp` still work — they key on `rtpmap` content, not fixed numbers. A hard-coded PT constant is a bug.
 7. **Line-ending check.** Load an SDP with LF-only endings; confirm the serializer outputs CRLF. Chromium's `setRemoteDescription` tolerates LF, but some SIP stacks do not.
-8. **No stray trailing whitespace.** A trailing space after `a=sendrecv ` is enough to make certain parsers (older Kamailio builds) reject the SDP silently. Strip right-whitespace per line during parse.
+8. **No stray trailing whitespace.** A trailing space after `a=sendrecv` is enough to make certain parsers (older Kamailio builds) reject the SDP silently. Strip right-whitespace per line during parse.
 
 ## 4. Rubric / review checklist
 
