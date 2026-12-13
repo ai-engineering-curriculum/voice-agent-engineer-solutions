@@ -268,10 +268,10 @@ These numbers are not a benchmark result; they are a sanity model. Re-measure wi
 ### 2.8 Gotchas specific to voice
 
 - **Mid-token punctuation.** LLM stream chunks don't align to characters; a token may be `" .\n"`. Check the *concatenated* buffer for terminators, not the incoming token.
-- **Code blocks, URLs, numbers.** `3.14` is not a sentence boundary. Suppress flushes when `. ` is preceded by a digit on both sides. Suppress when the running buffer ends in `http://` or `www.`.
+- **Code blocks, URLs, numbers.** `3.14` is not a sentence boundary. Suppress flushes when `.` followed by a space is preceded by a digit on both sides. Suppress when the running buffer ends in `http://` or `www.`.
 - **Abbreviations.** `Mr.`, `Dr.`, `vs.`, `etc.` — a short allow-list is enough; bail out on punctuation-only buffers shorter than 2 words.
 - **Non-English punctuation.** `。` `！` `？` `、` for CJK; keep them in your terminator set.
-- **TTS stripping punctuation.** Some vendors drop the terminating punctuation from the synthesized audio because they treat it as metadata. If your chunk ends in `.` and the next chunk begins with ` The …`, you may hear "…reply The reply…" — the ` ` is important. Keep the leading space in the next chunk.
+- **TTS stripping punctuation.** Some vendors drop the terminating punctuation from the synthesized audio because they treat it as metadata. If your chunk ends in `.` and the next chunk begins with a leading space then `The …`, you may hear "…reply The reply…" — that leading space is important. Keep it in the next chunk.
 - **Audio format mismatch.** TTS delivers 16 kHz PCM; transport wants 48 kHz Opus. The resample + encode step adds 2–5 ms per frame and must be in the drain task, not the TTS task, or it blocks synthesis.
 - **Reconnection.** If TTS WebSocket drops mid-chunk, you must re-synthesize *from the next chunk*, not from the start. The audio queue is append-only; the chunk index is the resume point.
 
