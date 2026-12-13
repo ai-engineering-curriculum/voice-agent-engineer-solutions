@@ -5,6 +5,7 @@
 | Date | Work ID | Scope | Title |
 |---|---|---|---|
 | 2026-12-11 | `fill-mod-107-telephony-webrtc-transport-solutions` | `mod-107-telephony-webrtc-transport` | Fill mod-107-telephony-webrtc-transport module exercise solutions |
+| 2026-12-12 | `fill-mod-109-latency-budget-architecture-solutions` | `mod-109-latency-budget-architecture` | Fill mod-109-latency-budget-architecture module exercise solutions |
 
 
 ## 2026-11
