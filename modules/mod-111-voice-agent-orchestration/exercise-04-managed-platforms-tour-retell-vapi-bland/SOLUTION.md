@@ -40,7 +40,7 @@ The columns below are axes that a voice-agent team actually cares about. Fill ce
 | **Observability hooks** | Webhook events (call-started, call-ended, function-call, transcript) | Webhook events + server URL for realtime events | Webhook events + analytics dashboard |
 | **Multilingual** | Multiple languages via STT/TTS selection | Multiple languages via provider selection | Multiple languages per docs |
 | **Data residency / enterprise** | Enterprise plan options per docs | Enterprise plan options per docs | Enterprise plan options per docs |
-| **Pricing model** | <!-- needs-research: Retell AI pricing page --> | <!-- needs-research: Vapi pricing page --> | <!-- needs-research: Bland AI pricing page --> |
+| **Pricing model** | Usage-based per-minute, with voice/platform, LLM, TTS, and telephony billed as separate line items; enterprise custom ([retellai.com/pricing](https://www.retellai.com/pricing)) | Usage-based per-minute with provider-cost pass-through (STT/LLM/TTS) plus a platform fee; optional subscription tiers add concurrency/support ([vapi.ai/pricing](https://vapi.ai/pricing)) | Usage-based per-minute bundling LLM/STT/TTS as "talk time", separate transfer-minute rate, optional tiered plans, telephony pass-through ([bland.ai/pricing](https://www.bland.ai/pricing)) |
 
 Rule: whenever a claim is specific (exact model name, exact latency, pricing tier), re-verify it against the vendor doc and update this table. Do not merge with `<!-- needs-research -->` blocks unresolved.
 
