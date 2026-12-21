@@ -232,8 +232,8 @@ Primary — OWASP:
 Primary — MITRE:
 
 - MITRE ATLAS (Adversarial Threat Landscape for Artificial-Intelligence Systems) — https://atlas.mitre.org/
-- MITRE ATLAS matrix (techniques) — https://atlas.mitre.org/matrices/ATLAS
-- MITRE ATLAS case studies — https://atlas.mitre.org/studies/
+- MITRE ATLAS matrix (techniques) — http://web.archive.org/web/20240207065752/https://atlas.mitre.org/matrices/ATLAS/
+- MITRE ATLAS case studies — http://web.archive.org/web/20240308161515/https://atlas.mitre.org/studies/
 
 Primary — US government and standards:
 
