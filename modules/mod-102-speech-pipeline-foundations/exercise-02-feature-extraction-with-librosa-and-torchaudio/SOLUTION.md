@@ -240,10 +240,10 @@ A submission scoring under 70 % is usually a sign the learner has pasted one of 
 Primary — official project documentation:
 
 - **librosa** — https://librosa.org/doc/latest/ .
-  - `librosa.stft` — https://librosa.org/doc/latest/generated/librosa.stft.html .
-  - `librosa.feature.melspectrogram` — https://librosa.org/doc/latest/generated/librosa.feature.melspectrogram.html .
-  - `librosa.filters.mel` (HTK / Slaney, Slaney normalisation) — https://librosa.org/doc/latest/generated/librosa.filters.mel.html .
-  - `librosa.feature.mfcc` — https://librosa.org/doc/latest/generated/librosa.feature.mfcc.html .
+  - `librosa.stft` — http://web.archive.org/web/20260508004243/https://librosa.org/doc/latest/generated/librosa.stft.html .
+  - `librosa.feature.melspectrogram` — http://web.archive.org/web/20260508004243/https://librosa.org/doc/latest/generated/librosa.feature.melspectrogram.html .
+  - `librosa.filters.mel` (HTK / Slaney, Slaney normalisation) — http://web.archive.org/web/20260429215937/https://librosa.org/doc/latest/generated/librosa.filters.mel.html .
+  - `librosa.feature.mfcc` — http://web.archive.org/web/20251205014222/https://librosa.org/doc/latest/generated/librosa.feature.mfcc.html .
 - **torchaudio** — https://pytorch.org/audio/stable/ .
   - `torchaudio.transforms.Spectrogram` — https://pytorch.org/audio/stable/generated/torchaudio.transforms.Spectrogram.html .
   - `torchaudio.transforms.MelSpectrogram` (`mel_scale`, `norm`) — https://pytorch.org/audio/stable/generated/torchaudio.transforms.MelSpectrogram.html .
